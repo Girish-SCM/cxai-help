@@ -1,0 +1,67 @@
+name: Bug report
+description: Something in CXAI doesn't work the way it should.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Security problems go to a [private advisory](https://github.com/Girish-SCM/cxai-help/security/advisories/new), not here** — this repository is public.
+        Remove personal data (real names, emails, phone numbers, API keys) from text and screenshots.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you file
+      options:
+        - label: I searched existing issues and this hasn't been reported.
+          required: true
+        - label: I removed secrets and personal data from what I'm sharing.
+          required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What you saw, and on which page.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Filled in when you use Help → Report a bug in CXAI. Leave it if unsure.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Sign-in, organizations, members
+        - Leads and custom fields
+        - Email outreach
+        - LinkedIn
+        - WhatsApp messaging or calls
+        - CRM inbox, drafts, sequences
+        - Tables and enrichment
+        - Integrations / settings
+        - Other
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here. Blur anything personal.

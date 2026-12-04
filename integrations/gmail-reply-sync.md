@@ -1,0 +1,163 @@
+---
+title: "Gmail reply sync"
+description: "Set up Google Cloud Pub/Sub so replies to your outreach reach CXAI within moments and stop the sequence."
+---
+
+{% raw %}
+# Gmail reply sync
+
+*Set up Google Cloud Pub/Sub so replies to your outreach reach CXAI within moments and stop the sequence.*
+
+Sending email works as soon as [Google Workspace](google-workspace) is connected. Replies do not arrive until you also set up Pub/Sub. CXAI only learns about new mail when Gmail pushes a notification to it, so without this page, replies are not picked up and a sequence keeps going after someone answers.
+
+> **Info**
+>
+> **What you need**
+>
+> - [Google Workspace](google-workspace) already connected, with the same Google Cloud project.
+> - Permission to create Pub/Sub topics and edit their access in that project.
+> - A public **HTTPS** address for your CXAI (your `BETTER_AUTH_URL`) with a valid certificate. A `localhost` install cannot receive pushes.
+> - Ability to schedule one daily call to CXAI ([Production setup](https://docs.agentsdr.ai/self-hosting/production)).
+> - About 15 minutes.
+
+## Overview
+
+Gmail does not call you when mail arrives, unless you ask it to. CXAI asks Gmail to "watch" each connected mailbox's inbox and publish to a Pub/Sub topic. A push subscription forwards each notification to CXAI, which fetches the new messages, matches them to the lead and moves the conversation along in the CRM.
+
+```mermaid
+flowchart LR
+  A[Lead replies in Gmail] --> B[Gmail watch]
+  B --> C[Pub/Sub topic]
+  C --> D[Push subscription]
+  D --> E["CXAI /api/outreach/webhooks/gmail-watch"]
+  E --> F[Fetch new mail, match lead]
+  F --> G[CRM conversation, sequence stops]
+```
+
+A Gmail watch expires after about seven days. Google's documentation says to call `watch` at least every 7 days and recommends once a day. CXAI does this as part of its daily rollover, which runs inside the app, so there is nothing to schedule (step 5).
+
+### 1. Create a topic
+
+In the [Google Cloud console](https://console.cloud.google.com) pick the same project you used for Workspace, open **Pub/Sub → Topics** and click **Create topic**. Enter a Topic ID such as `agentsdr-gmail`. You can untick **Add a default subscription**, because you create a push subscription in step 4. Click **Create topic**.
+
+The topic's full name is `projects/<project-id>/topics/<topic-id>`, for example `projects/my-project/topics/agentsdr-gmail`. You can copy it from the topic page.
+
+![Pub/Sub Create topic form with a Topic ID filled in](../assets/screenshots/google/pubsub-create-topic.jpg)
+*The full topic name under the field is what CXAI asks for.*
+
+### 2. Let Gmail publish to the topic
+
+Open the topic, show the **Permissions** panel (the info panel on the right, or the **Permissions** tab), click **Add principal** and enter:
+
+```text
+gmail-api-push@system.gserviceaccount.com
+```
+
+Choose the role **Pub/Sub Publisher** and save. This is a Google-owned account; it is how Gmail is allowed to write notifications to your topic. Without it, registering a watch fails.
+
+![Topic Permissions panel listing gmail-api-push@system.gserviceaccount.com under Pub/Sub Publisher](../assets/screenshots/google/pubsub-topic-publisher.jpg)
+*When the grant is in place, the topic Permissions panel lists the Gmail push account under Pub/Sub Publisher.*
+
+### 3. Save the topic name in CXAI
+
+Open **Settings → Email → Connection**, click **Edit** on the **Google Workspace** card and paste the full name into **Gmail Pub/Sub topic**, for example `projects/my-project/topics/agentsdr-gmail`. Leave **Private key** blank to keep the saved key. Click **Save**. CXAI refuses a value that does not match `projects/<project>/topics/<topic>`.
+
+### 4. Create a push subscription
+
+Open **Pub/Sub → Subscriptions** and click **Create subscription**. Enter a Subscription ID (for example `agentsdr-gmail-push`), select your topic, and set **Delivery type** to **Push**. In **Endpoint URL** enter:
+
+```text
+https://<your-domain>/api/outreach/webhooks/gmail-watch
+```
+
+Replace `<your-domain>` with your public address (the same host as `BETTER_AUTH_URL`). Google requires a publicly reachable HTTPS endpoint with a certificate from a certificate authority. Leave the other options at their defaults and click **Create**.
+
+There is no secret to add. Pub/Sub push cannot carry one, so the endpoint only acts on addresses that are connected mailboxes in CXAI and acknowledges everything else. See [Pub/Sub push docs](https://docs.cloud.google.com/pubsub/docs/create-push-subscription).
+
+![Create subscription form with Push delivery and the CXAI endpoint URL](../assets/screenshots/google/pubsub-push-subscription.jpg)
+*Choose Push and paste your CXAI gmail-watch endpoint.*
+
+### 5. Register the watch now
+
+CXAI renews the watches in its daily rollover (at the start of each organization's day, see Settings, Organization, Defaults), not when you add a mailbox. To register yours right away instead of waiting, call the renewal endpoint once. It needs `OUTREACH_TICK_SECRET` set in the app environment (optional otherwise):
+
+```bash
+curl -fsS -X POST -H "x-tick-secret: $OUTREACH_TICK_SECRET" "https://<your-domain>/api/outreach/mailboxes/watch"
+```
+
+The secret is your `OUTREACH_TICK_SECRET` (sent as the `x-tick-secret` header or `?secret=`). Without it the endpoint answers 401; add `?force=1` to run it even if today's rollover already did. The reply lists each mailbox with `ok: true`, or an `error`. Organizations that have no topic saved are listed under `skipped` with `gmail_watch_topic_not_configured`. Calling it from an external cron instead is covered in [Production setup](https://docs.agentsdr.ai/self-hosting/production#scheduled-jobs).
+
+## Check that it works
+
+1. Run the renewal call from step 5 and confirm your mailbox shows `"ok": true`.
+2. From a different address, reply to an email sent from that mailbox (or just send it a new message).
+3. Within a short time the message appears in the CRM under [Action required](https://docs.agentsdr.ai/crm/action-required) or the [Email inbox](https://docs.agentsdr.ai/email/inbox).
+
+In Google Cloud, **Pub/Sub → Subscriptions → your subscription → Metrics** shows messages being delivered, and no growing backlog of unacknowledged ones.
+
+> **Note**
+>
+> A local install (`localhost`) cannot receive pushes, because Google's servers cannot reach it. Test this on your deployed instance.
+
+## Troubleshooting
+
+<details markdown="1">
+<summary>Gmail pub/sub topic must look like projects/<project>/topics/<topic></summary>
+
+The field holds something else, such as just the topic name. Use the full name from the topic page.
+
+</details>
+
+<details markdown="1">
+<summary>Watch result shows an error mentioning the topic or User not authorized</summary>
+
+Gmail could not publish to your topic. Check step 2: the principal `gmail-api-push@system.gserviceaccount.com` must have **Pub/Sub Publisher** on that exact topic, and the topic must be in the project named in the field.
+
+</details>
+
+<details markdown="1">
+<summary>skipped: gmail_watch_topic_not_configured</summary>
+
+No topic is saved on the Google Workspace card. Do step 3.
+
+</details>
+
+<details markdown="1">
+<summary>skipped: google_not_connected</summary>
+
+Google Workspace is not connected for that organization. See [Google Workspace](google-workspace).
+
+</details>
+
+<details markdown="1">
+<summary>401 unauthorized from the watch endpoint</summary>
+
+`OUTREACH_TICK_SECRET` is unset in the app, or the value you sent differs. It is optional and only needed for this manual call; set it in your environment, see [Configuration](https://docs.agentsdr.ai/configuration).
+
+</details>
+
+<details markdown="1">
+<summary>Replies worked, then stopped after about a week</summary>
+
+The watch expired because the daily rollover is not running. Check the app log for `[scheduler]` lines (see [Troubleshooting](https://docs.agentsdr.ai/self-hosting/troubleshooting)), and run step 5 once by hand.
+
+</details>
+
+<details markdown="1">
+<summary>Pub/Sub shows delivery errors or a growing backlog</summary>
+
+The endpoint is not reachable over HTTPS, the certificate is invalid, or a firewall blocks Google. Open the URL path from outside your network; a `POST` should answer 200. Note that CXAI answers 200 even for pushes it ignores, so only unreachable endpoints cause retries.
+
+</details>
+
+## Next
+
+- **[Production setup](https://docs.agentsdr.ai/self-hosting/production)** — Schedule the daily jobs.
+- **[Email inbox](https://docs.agentsdr.ai/email/inbox)** — Where replies show up.
+- **[Action required](https://docs.agentsdr.ai/crm/action-required)** — Work through replies that need an answer.
+- **[Google Workspace](google-workspace)** — The service account this builds on.
+
+---
+
+[← CXAI help home](..) · Adapted from the [AgentSDR documentation](https://docs.agentsdr.ai) (MIT).
+{% endraw %}

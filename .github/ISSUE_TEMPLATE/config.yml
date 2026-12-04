@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Girish-SCM/cxai-help/security/advisories/new
+    about: Please report security problems privately, never in a public issue.
+  - name: Ask a question
+    url: https://github.com/Girish-SCM/cxai-help/discussions
+    about: Questions and ideas go to Discussions.
+  - name: Read the guides
+    url: https://girish-scm.github.io/cxai-help/
+    about: Setup guides for email, AI, LinkedIn, WhatsApp and calling.

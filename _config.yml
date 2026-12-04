@@ -1,0 +1,11 @@
+title: CXAI Help
+description: Guides and support for CXAI by Collective X — email, LinkedIn and WhatsApp outreach with an AI CRM.
+theme: jekyll-theme-primer
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+exclude:
+  - README.md
+  - LICENSE
+  - SECURITY.md
