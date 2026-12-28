@@ -13,10 +13,11 @@ Sign in at [cxai-sdr-production.up.railway.app](https://cxai-sdr-production.up.r
 
 ## Set up a channel
 
-**Email (Google Workspace)**
+**Email (Gmail)**
 
 - [Connect email and add a mailbox](email/connect)
 - [Google Workspace: service account and domain-wide delegation](integrations/google-workspace)
+- [Gmail sign-in: connect one mailbox with a link](integrations/gmail-sign-in)
 - [Gmail reply sync (Pub/Sub)](integrations/gmail-reply-sync)
 
 **AI**

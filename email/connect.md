@@ -14,6 +14,16 @@ Email in CXAI sends and reads Gmail through a Google Workspace service account. 
 >
 > Only Google Workspace mailboxes are supported today. Microsoft Outlook is listed on the **Connection** tab as "coming soon".
 
+## Two ways to connect Gmail
+
+| | Google Workspace | Gmail sign-in |
+| --- | --- | --- |
+| Who approves | A Workspace super admin, once for the whole domain | Each mailbox's owner, by signing in to Google |
+| Good for | Your own team's mailboxes | One mailbox on a domain you do not run, such as a client's |
+| Replies | Need a Pub/Sub topic | Checked every 2 minutes, nothing to set up |
+
+You need only one of them, and can use both. The rest of this page covers Google Workspace. For the other, see [Gmail sign-in](../integrations/gmail-sign-in).
+
 ## Connect Google Workspace
 
 Open **Settings → Email → Connection**. The **Google Workspace** card shows **Connected** or **Not connected**, and what it powers: email accounts, campaigns and reply sync.
