@@ -25,7 +25,9 @@ For your own team's mailboxes, [Google Workspace](google-workspace) is usually s
 Reading Gmail is a restricted permission, so who owns the project matters.
 
 - **The mailbox's own Workspace (recommended).** Create the project while signed in to that Workspace and set the app's audience to **Internal**. Google does not review internal apps. Only accounts of that Workspace can use it.
-- **Your own project.** Set the audience to **External** and publish the app. Until Google has verified it, people see a "Google hasn't verified this app" page and at most 100 accounts can use it. Verification for reading Gmail can include a security assessment.
+- **Your own project.** Needed for personal @gmail.com addresses, which an Internal app never accepts. Set the audience to **External** and publish the app. Until Google has verified it, people see a "Google hasn't verified this app" page and at most 100 accounts can use it, counted over the project's whole life. Use a project of its own, so nothing else shares that limit.
+
+Verification removes the warning and the limit. It needs a public home page, a privacy policy, a video of the app and, for reading Gmail, a security assessment repeated every year. Google's [Gmail rules](https://developers.google.com/workspace/workspace-api-user-data-developer-policy) also apply to unverified apps: they do not allow sending unsolicited commercial mail.
 
 > **Warning**
 >
@@ -40,6 +42,8 @@ In the [Google Cloud console](https://console.cloud.google.com), open **APIs & S
 ### 2. Set up the app
 
 Open **Google Auth Platform** and fill in the app's name and support email. Choose the audience as above. The mailbox's owner sees this name when they sign in.
+
+For an External app, open **Audience** and choose **Publish app**. The publishing status must say **In production**.
 
 Under **Data access**, add these scopes:
 
@@ -65,14 +69,37 @@ Open **Settings → Email → Mailboxes**, click **Add mailbox**, enter the addr
 
 ### 6. The owner signs in
 
-They open the link, choose **Continue with Google**, and tick both permissions. The mailbox then shows as **Connected**. Use **Send test email** to check it.
+They open the link, choose **Continue with Google**, and tick both permissions. If Google says it hasn't verified the app, they choose **Advanced**, then the link to continue. The mailbox then shows as **Connected**. Use **Send test email** to check it. **Test connection** works only after the owner has signed in.
+
+Until then it shows as **Connecting**. To get the link again, use the mailbox's **...** menu, **Get a sign-in link**.
 
 New replies are read every 2 minutes. There is no Pub/Sub topic to set up.
 
 ## Troubleshooting
 
 <details markdown="1">
-<summary>Google says Access blocked, or the app is not allowed</summary>
+<summary>Google says Access blocked: the app has not completed the Google verification process</summary>
+
+The app is in **Testing** and this address is not a test user. In Google Cloud, open **Google Auth Platform → Audience** and choose **Publish app**, then open the link again. If the status already says **In production**, you are probably looking at another project: see the next answer.
+
+</details>
+
+<details markdown="1">
+<summary>Which Google Cloud project is my client in?</summary>
+
+The number at the start of the client ID, before the first hyphen, is the project's number. The client ID is on the **Gmail sign-in** card in CXAI. Compare it with **Project number** on the project's dashboard in Google Cloud, or open `https://console.cloud.google.com/auth/audience?project=` followed by the number.
+
+</details>
+
+<details markdown="1">
+<summary>Google says org_internal</summary>
+
+The app's audience is **Internal**, and this address is not in that Workspace. Use an External app for it.
+
+</details>
+
+<details markdown="1">
+<summary>Google says the app is not allowed (admin_policy_enforced)</summary>
 
 The Workspace blocks apps its admin has not approved. An admin can allow the client ID in the Admin console, under **Security → Access and data control → API controls → Manage app access**.
 
