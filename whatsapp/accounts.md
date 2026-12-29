@@ -8,6 +8,8 @@ description: "Link WhatsApp numbers through Unipile, sync them into CXAI, and un
 
 *Link WhatsApp numbers through Unipile, sync them into CXAI, and understand the guards that protect each number from bans.*
 
+<video controls preload="none" playsinline poster="../assets/video/setup-whatsapp.jpg" src="../assets/video/setup-whatsapp.mp4" width="100%" aria-label="Connect WhatsApp setup video"></video>
+
 CXAI messages over WhatsApp from numbers you link in Unipile. Each number has a status, a warm-up period after linking and its own daily limit for starting new chats. This page covers linking, syncing and the guards that every WhatsApp send passes through.
 
 ## Before you start
