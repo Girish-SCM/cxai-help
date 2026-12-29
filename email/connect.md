@@ -8,6 +8,8 @@ description: "Connect Google Workspace, add the mailboxes campaigns send from, a
 
 *Connect Google Workspace, add the mailboxes campaigns send from, and set each mailbox's signature and sending hours.*
 
+<video controls preload="none" playsinline poster="../assets/video/setup-email.jpg" src="../assets/video/setup-email.mp4" width="100%" aria-label="Connect email setup video"></video>
+
 Email in CXAI sends and reads Gmail through a Google Workspace service account. You connect that account once for your organization, then add the individual mailboxes (for example `rep@yourcompany.com`) that campaigns send from. All of it lives under **Settings → Email**, which has three tabs: **Mailboxes**, **Connection** and **Sending rules**.
 
 > **Info**

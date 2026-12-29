@@ -8,6 +8,8 @@ description: "Create OpenRouter keys, add credits and provider keys, connect the
 
 *Create OpenRouter keys, add credits and provider keys, connect them in CXAI and choose the models, with provider pinning and transcription.*
 
+<video controls preload="none" playsinline poster="../assets/video/setup-start-here.jpg" src="../assets/video/setup-start-here.mp4" width="100%" aria-label="Start here setup video"></video>
+
 OpenRouter is the gateway every AI feature in CXAI runs through, using your own provider keys. You need it for reply classification and drafts, AI columns and call transcription. Without it those features cannot run.
 
 > **Info**

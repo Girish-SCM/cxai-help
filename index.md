@@ -9,7 +9,11 @@ description: Guides and support for CXAI by Collective X.
 
 CXAI is Collective X's outreach and CRM workspace: email, LinkedIn and
 WhatsApp campaigns, AI-classified replies and drafts, and WhatsApp calling.
-Sign in at [cxai-sdr-production.up.railway.app](https://cxai-sdr-production.up.railway.app).
+Sign in at [cxai.readygeneration.com](https://cxai.readygeneration.com).
+
+## New here? Watch the setup videos
+
+[Setup videos](setup-videos): everything from scratch, in five short videos.
 
 ## Set up a channel
 
@@ -31,6 +35,7 @@ Sign in at [cxai-sdr-production.up.railway.app](https://cxai-sdr-production.up.r
 - [Add a LinkedIn account](linkedin/accounts)
 - [Link a WhatsApp number](whatsapp/accounts)
 - [WhatsApp calling and the Call Recorder extension](whatsapp/calling)
+- [AI phone calls: let the AI answer your business number](phone)
 - [Cloudflare R2: call recordings](integrations/cloudflare-r2)
 
 **Data**

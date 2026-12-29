@@ -8,6 +8,8 @@ description: "Connect Unipile so CXAI can use LinkedIn and WhatsApp: get your DS
 
 *Connect Unipile so CXAI can use LinkedIn and WhatsApp: get your DSN and access token, connect, link accounts and check webhooks.*
 
+<video controls preload="none" playsinline poster="../assets/video/setup-linkedin.jpg" src="../assets/video/setup-linkedin.mp4" width="100%" aria-label="Connect LinkedIn setup video"></video>
+
 Unipile is the service CXAI uses to reach LinkedIn and WhatsApp. You connect it once per organization. Without it, LinkedIn accounts and campaigns and WhatsApp messaging and calling are off.
 
 > **Info**

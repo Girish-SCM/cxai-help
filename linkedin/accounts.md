@@ -8,6 +8,8 @@ description: "Connect LinkedIn accounts through Unipile, see their status, and s
 
 *Connect LinkedIn accounts through Unipile, see their status, and set each account's daily connection request limit and working hours.*
 
+<video controls preload="none" playsinline poster="../assets/video/setup-linkedin.jpg" src="../assets/video/setup-linkedin.mp4" width="100%" aria-label="Connect LinkedIn setup video"></video>
+
 LinkedIn campaigns send connection requests and messages from LinkedIn accounts that you connect through Unipile. You connect Unipile once for your organization, then add each LinkedIn profile from **Settings → LinkedIn**. That section has three tabs: **Accounts**, **Connection** and **Sending rules**.
 
 > **Info**

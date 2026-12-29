@@ -8,6 +8,8 @@ description: "Connect one Gmail mailbox by its owner signing in to Google, witho
 
 *Connect one Gmail mailbox by its owner signing in to Google, without a Workspace admin approving the whole domain.*
 
+<video controls preload="none" playsinline poster="../assets/video/setup-email.jpg" src="../assets/video/setup-email.mp4" width="100%" aria-label="Connect email setup video"></video>
+
 Use this when you do not run the mailbox's domain, for example a client's mailbox. You send its owner a link, they sign in to Google and allow access to that one mailbox. They need no CXAI account and never share a password.
 
 For your own team's mailboxes, [Google Workspace](google-workspace) is usually simpler: one approval covers every mailbox.
