@@ -11,9 +11,10 @@ CXAI is Collective X's outreach and CRM workspace: email, LinkedIn and
 WhatsApp campaigns, AI-classified replies and drafts, and WhatsApp calling.
 Sign in at [cxai.readygeneration.com](https://cxai.readygeneration.com).
 
-## New here? Watch the setup videos
+## New here? Start with these
 
-[Setup videos](setup-videos): everything from scratch, in five short videos.
+- [Setup guide](setup-guide): from your invitation to your first campaign, in ten steps.
+- [Setup videos](setup-videos): the same setup, in five short videos.
 
 ## Set up a channel
 

@@ -10,6 +10,8 @@ description: "Short videos for setting up CXAI from scratch: AI, email, LinkedIn
 
 Watch them in order the first time. They have captions and no sound. You need to be an **owner** or **admin** of your organization, and you only need the channels you plan to use.
 
+Prefer to read? The [setup guide](setup-guide) has every step on one page.
+
 ## Start here
 
 The setup checklist, connecting the AI, and adding your Knowledge. (1 min 16 s)
